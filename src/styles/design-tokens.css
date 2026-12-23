@@ -1,0 +1,66 @@
+/* SHADSHUDDHI 12.0 DESIGN TOKENS */
+
+:root {
+
+  /* Brand */
+  --ss-lime: #B7F56B;
+  --ss-soft-lime: #EFF9E5;
+  --ss-forest: #42632C;
+  --ss-white: #FFFFFF;
+  --ss-natural: #F7F8F4;
+  --ss-black: #141414;
+  --ss-kitchen: #1C3020;
+  --ss-muted: #666B63;
+  --ss-border: #DFE5DA;
+
+  /* Typography */
+  --ss-display: clamp(2.25rem, 5vw, 4rem);
+  --ss-heading: clamp(1.75rem, 3.5vw, 2.75rem);
+  --ss-subheading: clamp(1.125rem, 2vw, 1.375rem);
+  --ss-body: clamp(1rem, 1.2vw, 1.125rem);
+  --ss-small: .875rem;
+
+  --ss-leading-heading: 1.25;
+  --ss-leading-body: 1.75;
+
+  /* Spacing */
+  --ss-space-1: 4px;
+  --ss-space-2: 8px;
+  --ss-space-3: 12px;
+  --ss-space-4: 16px;
+  --ss-space-5: 24px;
+  --ss-space-6: 32px;
+  --ss-space-7: 48px;
+  --ss-space-8: 64px;
+  --ss-space-9: 96px;
+
+  /* Layout */
+  --ss-container: 1280px;
+  --ss-gutter: clamp(16px, 3.5vw, 48px);
+  --ss-section: clamp(40px, 6vw, 88px);
+  --ss-grid-gap: clamp(12px, 2vw, 24px);
+
+  /* Shape */
+  --ss-radius-sm: 8px;
+  --ss-radius-md: 12px;
+  --ss-radius-lg: 18px;
+  --ss-radius-xl: 24px;
+  --ss-radius-full: 999px;
+
+  /* Elevation */
+  --ss-shadow-sm: 0 4px 16px rgb(20 20 20 / 5%);
+  --ss-shadow-md: 0 12px 32px rgb(20 20 20 / 8%);
+
+  /* Interaction */
+  --ss-touch-target: 44px;
+  --ss-button-height: 52px;
+  --ss-ease: cubic-bezier(.22, 1, .36, 1);
+  --ss-duration-fast: 180ms;
+  --ss-duration-normal: 300ms;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --ss-button-height: 48px;
+  }
+}

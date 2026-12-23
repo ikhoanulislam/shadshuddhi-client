@@ -1,0 +1,122 @@
+/* SHADSHUDDHI 12.0 DESIGN UTILITIES */
+
+.ss-container {
+  width: 100%;
+  max-width: var(--ss-container);
+  padding-inline: var(--ss-gutter);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.ss-section {
+  padding-block: var(--ss-section);
+}
+
+.ss-display {
+  font-size: var(--ss-display);
+  line-height: var(--ss-leading-heading);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.ss-heading {
+  font-size: var(--ss-heading);
+  line-height: var(--ss-leading-heading);
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.ss-body {
+  font-size: var(--ss-body);
+  line-height: var(--ss-leading-body);
+}
+
+.ss-card {
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-lg);
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--ss-white);
+  color: var(--ss-black);
+}
+
+.ss-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ss-space-2);
+  min-height: var(--ss-button-height);
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--ss-radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ss-button-primary {
+  background: var(--ss-lime);
+  color: var(--ss-black);
+}
+
+.ss-button-dark {
+  background: var(--ss-black);
+  color: var(--ss-white);
+}
+
+.ss-button-outline {
+  background: var(--ss-white);
+  color: var(--ss-black);
+  border-color: var(--ss-border);
+}
+
+.ss-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.ss-button:disabled {
+  cursor: not-allowed;
+}
+
+.ss-field {
+  width: 100%;
+  min-height: var(--ss-touch-target);
+  padding: 12px 16px;
+  border: 1px solid var(--ss-border);
+  border-radius: var(--ss-radius-md);
+  background: var(--ss-white);
+  color: var(--ss-black);
+  font-size: 16px;
+}
+
+.ss-field:focus-visible {
+  outline: 2px solid var(--ss-forest);
+  outline-offset: 2px;
+}
+
+.ss-field[aria-invalid="true"] {
+  border-color: #B42318;
+}
+
+.ss-grid {
+  display: grid;
+  gap: var(--ss-grid-gap);
+}
+
+.ss-grid > * {
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ss-button {
+    transition:
+      background-color var(--ss-duration-fast) ease,
+      border-color var(--ss-duration-fast) ease,
+      scale var(--ss-duration-fast) ease;
+  }
+
+  .ss-button:not(:disabled):active {
+    scale: .98;
+  }
+}

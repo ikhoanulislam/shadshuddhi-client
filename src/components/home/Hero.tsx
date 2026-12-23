@@ -1,68 +1,92 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import styles from "./Hero.module.css";
+
+const features = [
+  "সাতটি মূল উপকরণ",
+  "গোলাকার স্ন্যাকস",
+  "Packet ও Jar"
+];
 
 export default function Hero() {
   return (
-    <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={styles.container}>
-        <div className={styles.copy}>
+    <section id="hero" className={styles.hero}>
+      <div className={`ss-container ${styles.layout}`}>
+
+        <div className={styles.content}>
+
           <span className={styles.eyebrow}>
-            SHADSHUDDHI — OUR FIRST CREATION
+            SHADSHUDDHI · স্বাদে শুদ্ধতা
           </span>
 
-          <h1 id="hero-title">
-            ছোট্ট কামড়ে,<br />
+          <h1 className="ss-display">
+            ছোট্ট কামড়ে,
             <span>স্বাদের আনন্দ।</span>
           </h1>
 
-          <p className={styles.productName}>Energy Snack</p>
+          <h2 className={styles.productName}>
+            Energy Snack
+          </h2>
 
-          <p className={styles.description}>
-            খেজুর, কিশমিশ ও বাদামের সমন্বয়ে তৈরি
-            আমাদের নিজস্ব রেসিপি। আপনার ব্যস্ত দিনের
-            ছোট্ট বিরতিতে স্বাদশুদ্ধি।
+          <p className="ss-body">
+            খেজুর, কিশমিশ ও বাদামের সমন্বয়ে
+            তৈরি গোলাকার স্ন্যাকস।
+            আপনার প্রতিদিনের ছোট্ট বিরতির জন্য।
           </p>
 
           <div className={styles.actions}>
-            <a href="#order" className={styles.primary}>
-              অর্ডার করুন <ArrowUpRight size={19} />
-            </a>
 
-            <Link href="/product" className={styles.secondary}>
-              বিস্তারিত দেখুন
+            <Link
+              href="/#order"
+              className="ss-button ss-button-primary"
+            >
+              অর্ডার করুন
+              <ArrowRight size={19} aria-hidden="true" />
             </Link>
+
+            <Link
+              href="/product"
+              className="ss-button ss-button-outline"
+            >
+              পণ্য সম্পর্কে জানুন
+            </Link>
+
           </div>
 
-          <div className={styles.features}>
-            {["সাতটি মূল উপকরণ", "নিজস্ব রেসিপি",
-              "দুই ধরনের প্যাকেজিং"].map((item) => (
-              <span key={item}>
-                <CheckCircle2 size={16} /> {item}
-              </span>
+          <ul className={styles.features}>
+            {features.map(feature => (
+              <li key={feature}>
+                <CheckCircle2
+                  size={17}
+                  aria-hidden="true"
+                />
+                {feature}
+              </li>
             ))}
-          </div>
+          </ul>
+
         </div>
 
         <figure className={styles.visual}>
-          <div className={styles.imageWrap}>
+
+          <div className={styles.imageFrame}>
             <Image
               src="/images/products/hero.webp"
               alt="ShadShuddhi Energy Snack packet and jar packaging concept"
               fill
-              priority
-              sizes="(max-width: 800px) 100vw, 55vw"
+              preload
+              sizes="(max-width: 768px) 100vw, 50vw"
               className={styles.image}
             />
-            <span className={styles.demo}>ডেমো প্যাকেজিং</span>
           </div>
 
           <figcaption>
-            <span>Energy Snack</span>
-            <span>Packet &amp; Jar</span>
+            Packet ও Jar — প্যাকেজিংয়ের ডেমো ডিজাইন
           </figcaption>
+
         </figure>
+
       </div>
     </section>
   );

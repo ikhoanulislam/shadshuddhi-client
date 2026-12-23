@@ -1,101 +1,60 @@
 import Image from "next/image";
+import { ingredientDetails } from "@/data/ingredient-details";
+import { approvedIngredientPhotos } from "@/data/ingredient-photos";
 import styles from "./Ingredients.module.css";
-
-const ingredients = [
-  {
-    name: "কাঠবাদাম",
-    english: "Almonds",
-    image: "almonds",
-    description: "বাদামের মচমচে স্বাদ।"
-  },
-  {
-    name: "পেস্তাবাদাম",
-    english: "Pistachios",
-    image: "pistachios",
-    description: "স্বতন্ত্র বাদামি স্বাদ।"
-  },
-  {
-    name: "কাজুবাদাম",
-    english: "Cashews",
-    image: "cashews",
-    description: "কোমল ও মোলায়েম টেক্সচার।"
-  },
-  {
-    name: "আখরোট",
-    english: "Walnuts",
-    image: "walnuts",
-    description: "স্বাদের ভিন্ন মাত্রা।"
-  },
-  {
-    name: "খেজুর",
-    english: "Dates",
-    image: "dates",
-    description: "প্রাকৃতিক মিষ্টতার উৎস।"
-  },
-  {
-    name: "কিশমিশ",
-    english: "Raisins",
-    image: "raisins",
-    description: "ফলের মিষ্টি স্বাদ।"
-  },
-  {
-    name: "পোস্তদানা",
-    english: "Poppy Seeds",
-    image: "poppy-seeds",
-    description: "বাইরের সূক্ষ্ম আবরণ।"
-  }
-];
 
 export default function Ingredients() {
   return (
     <section
       id="ingredients"
-      className={styles.section}
-      aria-labelledby="ingredients-title"
+      className={`ss-section ${styles.section}`}
     >
-      <div className={styles.container}>
-        <div className={styles.heading}>
-          <span className={styles.eyebrow}>
-            THE GOODNESS INSIDE
-          </span>
+      <div className="ss-container">
 
-          <h2 id="ingredients-title">
-            সাতটি উপকরণ, <span>একটি সৃষ্টি।</span>
+        <div className={styles.heading}>
+          <span>WHAT GOES INSIDE</span>
+
+          <h2 className="ss-heading">
+            স্বাদের পেছনে সাতটি উপকরণ।
           </h2>
 
-          <p>
-            পরিচিত উপকরণের সমন্বয়ে তৈরি
-            আমাদের নিজস্ব Energy Snack।
+          <p className="ss-body">
+            প্রতিটি উপকরণের রয়েছে নিজস্ব স্বাদ
+            ও গঠনে আলাদা ভূমিকা।
           </p>
         </div>
 
-        <div className={styles.grid}>
-          {ingredients.map((item) => (
-            <article key={item.image} className={styles.item}>
-              <div className={styles.imageWrap}>
-                <Image
-                  src={`/images/ingredients/${item.image}.webp`}
-                  alt={item.name}
-                  fill
-                  sizes="(max-width: 640px) 45vw, 240px"
-                  className={styles.image}
-                />
-              </div>
+        <ul className={styles.grid}>
+          {ingredientDetails.map(item => (
+            <li key={item.id} className={styles.card}>
+
+              {approvedIngredientPhotos.includes(item.id) && (
+                <div className={styles.imageFrame}>
+                  <Image
+                    src={item.image}
+                    alt={item.english}
+                    fill
+                    sizes="(max-width: 640px) 42vw, 220px"
+                    className={styles.image}
+                  />
+                </div>
+              )}
 
               <h3>{item.name}</h3>
-              <span className={styles.english}>
-                {item.english}
-              </span>
+              <span>{item.english}</span>
               <p>{item.description}</p>
-            </article>
-          ))}
-        </div>
 
-        <p className={styles.note}>
-          উপকরণের ছবিগুলো উপস্থাপনামূলক।
-          রেসিপি তৈরিতে সামান্য পানিও ব্যবহার করা হয়।
-          এতে বাদাম রয়েছে।
-        </p>
+            </li>
+          ))}
+        </ul>
+
+        <aside className={styles.note}>
+          প্রস্তুতিতে সামান্য পানি ব্যবহার করা হয়।
+          এতে কাঠবাদাম, পেস্তাবাদাম, কাজুবাদাম
+          ও আখরোট রয়েছে।
+          বাদামে অ্যালার্জি থাকলে গ্রহণ করবেন না।
+        </aside>
+
       </div>
     </section>
   );

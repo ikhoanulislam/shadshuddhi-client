@@ -1,0 +1,146 @@
+.section {
+  background: var(--ss-lime, #B7F56B);
+  color: var(--ss-black, #141414);
+}
+
+.heading {
+  max-width: 720px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.heading > span {
+  color: #344D24;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+}
+
+.heading h2 {
+  color: #141414;
+  margin: 14px 0;
+}
+
+.heading p {
+  color: #263D20;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+}
+
+.card {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #FFFFFF;
+  color: #141414;
+}
+
+.visual {
+  margin: 0;
+}
+
+.imageFrame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #F7F8F4;
+}
+
+.image {
+  object-fit: cover;
+}
+
+.visual figcaption {
+  padding: 6px 12px;
+  color: #666B63;
+  font-size: .75rem;
+}
+
+.illustration {
+  display: grid;
+  place-items: center;
+  min-height: 120px;
+  background: #EFF9E5;
+  color: #42632C;
+}
+
+.content {
+  padding: clamp(16px, 2vw, 24px);
+}
+
+.content > span {
+  color: #42632C;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.content h3 {
+  margin: 8px 0;
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+}
+
+.content p {
+  margin: 0;
+  color: #666B63;
+  line-height: 1.75;
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.cta > span {
+  color: #344D24;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+@media (hover: hover) and
+       (prefers-reduced-motion: no-preference) {
+
+  .card {
+    transition: translate 300ms ease;
+  }
+
+  .image {
+    transition: scale 600ms
+      cubic-bezier(.22,1,.36,1);
+  }
+
+  .card:hover {
+    translate: 0 -4px;
+  }
+
+  .card:hover .image {
+    scale: 1.045;
+  }
+}
+
+@media (max-width: 640px) {
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .heading {
+    margin-bottom: 24px;
+  }
+
+  .cta {
+    margin-top: 24px;
+  }
+
+  .cta a {
+    width: 100%;
+  }
+}

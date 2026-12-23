@@ -2,24 +2,20 @@ import type { MetadataRoute } from "next";
 import { seo } from "@/data/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  if (!seo.launchReady || !seo.siteUrl) {
-    return {
-      rules: {
-        userAgent: "*",
-        disallow: "/"
-      }
-    };
-  }
+  const ready = Boolean(
+    seo.siteUrl && seo.launchReady
+  );
 
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
-      disallow: ["/checkout", "/cart"]
+      allow: "/"
     },
-    sitemap: new URL(
-      "/sitemap.xml",
-      seo.siteUrl
-    ).toString()
+
+    ...(ready
+      ? {
+          sitemap: `${seo.siteUrl}/sitemap.xml`
+        }
+      : {})
   };
 }

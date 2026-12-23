@@ -1,65 +1,16 @@
+import { createBrandMetadata } from "@/lib/brand-metadata";
+import "../styles/commerce.css";
+import "../styles/navbar-polish.css";
+import "../styles/design-utilities.css";
+import "../styles/design-tokens.css";
+import "./unified-motion.css";
+import UnifiedMotion from "@/components/motion/UnifiedMotion";
 import { seo } from "@/data/seo";
 import "./animations.css";
-import type { Metadata } from "next";
 import "./globals.css";
+import "../styles/responsive.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: seo.title,
-    template: "%s | ShadShuddhi"
-  },
-
-  description: seo.description,
-
-  applicationName: seo.name,
-
-  keywords: seo.keywords,
-
-  robots: {
-    index: seo.launchReady,
-    follow: seo.launchReady
-  },
-
-  openGraph: {
-    type: "website",
-    locale: seo.locale,
-    siteName: seo.name,
-    title: seo.title,
-    description: seo.description,
-    ...(seo.siteUrl
-      ? {
-          url: seo.siteUrl,
-          images: [
-            {
-              url: new URL(
-                seo.socialImage,
-                seo.siteUrl
-              ).toString(),
-              alt: "ShadShuddhi Energy Snack"
-            }
-          ]
-        }
-      : {})
-  },
-
-  twitter: {
-    card: seo.siteUrl
-      ? "summary_large_image"
-      : "summary",
-    title: seo.title,
-    description: seo.description,
-    ...(seo.siteUrl
-      ? {
-          images: [
-            new URL(
-              seo.socialImage,
-              seo.siteUrl
-            ).toString()
-          ]
-        }
-      : {})
-  }
-};
+export const metadata = createBrandMetadata(seo.siteUrl, seo.launchReady);
 
 export default function RootLayout({
   children,
@@ -68,7 +19,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bn-BD">
-      <body><a href="#main-content" className="ss-skip">মূল অংশে যান</a>{children}</body>
+      <body><a href="#main-content" className="ss-skip">মূল অংশে যান</a><UnifiedMotion />{children}</body>
     </html>
   );
 }

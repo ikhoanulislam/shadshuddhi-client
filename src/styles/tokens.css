@@ -1,0 +1,47 @@
+:root {
+  /* Brand identity */
+  --ss11-lime: #b7f56b;
+  --ss11-soft-lime: #eff9e5;
+  --ss11-white: #ffffff;
+  --ss11-black: #141414;
+  --ss11-forest: #1c3020;
+  --ss11-accent: #42632c;
+  --ss11-natural: #f7f8f4;
+  --ss11-muted: #666b63;
+  --ss11-border: #e5e9df;
+
+  /* Layout */
+  --ss11-container: 1280px;
+  --ss11-gutter: clamp(16px, 4vw, 48px);
+  --ss11-section: clamp(40px, 6vw, 88px);
+
+  /* Spacing */
+  --ss11-space-1: 4px;
+  --ss11-space-2: 8px;
+  --ss11-space-3: 12px;
+  --ss11-space-4: 16px;
+  --ss11-space-5: 24px;
+  --ss11-space-6: 32px;
+  --ss11-space-7: 48px;
+  --ss11-space-8: 64px;
+
+  /* Shape */
+  --ss11-radius-sm: 8px;
+  --ss11-radius-md: 12px;
+  --ss11-radius-lg: 20px;
+  --ss11-radius-xl: 28px;
+  --ss11-radius-full: 999px;
+
+  /* Elevation */
+  --ss11-shadow-sm: 0 4px 16px rgba(20,20,20,.05);
+  --ss11-shadow-md: 0 12px 36px rgba(20,20,20,.08);
+
+  /* Motion */
+  --ss11-duration-fast: 160ms;
+  --ss11-duration-normal: 240ms;
+  --ss11-duration-slow: 520ms;
+  --ss11-ease: cubic-bezier(.22,1,.36,1);
+
+  /* Accessibility */
+  --ss11-touch-target: 44px;
+}

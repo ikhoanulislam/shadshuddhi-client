@@ -1,6 +1,7 @@
-import PremiumMotion from "@/components/motion/PremiumMotion";
-import AdvertisingBanner from "@/components/home/AdvertisingBanner";
-import Lifestyle from "@/components/home/Lifestyle";
+import StructuredData from "@/components/seo/StructuredData";
+import LifestyleCampaign from "@/components/home/LifestyleCampaign";
+import FoodScience from "@/components/home/FoodScience";
+import QuickShop from "@/components/home/QuickShop";
 import ProductExperience from "@/components/home/ProductExperience";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -20,18 +21,23 @@ export default function Home() {
   return (
     <>
       <ScrollProgress />
-      <PremiumMotion />
+
       <Navbar />
 
       <main id="main-content">
+        <StructuredData />
         <Hero />
+        <QuickShop />
         <Ingredients />
         <ProductExperience />
+        <FoodScience />
         <Promise />
         <Kitchen />
         <Story />
-        <Lifestyle />
-        <AdvertisingBanner /><DirectOrder />
+
+
+        <LifestyleCampaign />
+        <DirectOrder />
         <FAQ />
       </main>
         <Footer />
