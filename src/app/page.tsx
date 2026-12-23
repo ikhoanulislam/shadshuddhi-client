@@ -1,4 +1,7 @@
-import Image from "next/image";
+import PremiumMotion from "@/components/motion/PremiumMotion";
+import AdvertisingBanner from "@/components/home/AdvertisingBanner";
+import Lifestyle from "@/components/home/Lifestyle";
+import ProductExperience from "@/components/home/ProductExperience";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/layout/WhatsAppButton";
@@ -11,25 +14,24 @@ import Ingredients from "@/components/home/Ingredients";
 import Promise from "@/components/home/Promise";
 import Kitchen from "@/components/home/Kitchen";
 import FAQ from "@/components/home/FAQ";
-
-import MotionEngine from "@/components/motion/MotionEngine";
 import ScrollProgress from "@/components/motion/ScrollProgress";
 
 export default function Home() {
   return (
     <>
       <ScrollProgress />
-      <MotionEngine />
+      <PremiumMotion />
       <Navbar />
 
       <main id="main-content">
         <Hero />
         <Ingredients />
+        <ProductExperience />
         <Promise />
         <Kitchen />
         <Story />
-        <div id="shop" className="compact-order-banner"><div className="order-banner-inner"><div><h2>আপনার দিনের ছোট্ট বিরতিতে স্বাদশুদ্ধি।</h2><a href="#order">প্যাকেট বা কৌটা বেছে নিন ↓</a></div><Image src="/images/products/hero.webp" alt="Packet ও Jar — ডেমো প্যাকেজিং" width={600} height={400}/></div></div>
-        <DirectOrder />
+        <Lifestyle />
+        <AdvertisingBanner /><DirectOrder />
         <FAQ />
       </main>
         <Footer />
