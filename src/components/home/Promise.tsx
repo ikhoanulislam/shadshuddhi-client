@@ -1,70 +1,40 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
-import { Leaf, HeartHandshake, ShieldCheck, ListChecks } from "lucide-react";
+import styles from "./Promise.module.css";
 
 const promises = [
-  {
-    icon: Leaf,
-    title: "পরিচিত উপকরণ",
-    description: "বাদাম, খেজুর, কিশমিশ ও পরিচিত খাদ্য উপকরণে আমাদের রেসিপি।",
-  },
-  {
-    icon: ListChecks,
-    title: "উপকরণে স্বচ্ছতা",
-    description: "আমাদের রেসিপিতে কী থাকছে, তা আপনার জানার অধিকার রয়েছে।",
-  },
-  {
-    icon: HeartHandshake,
-    title: "যত্নের প্রতিশ্রুতি",
-    description: "প্রতিটি ধাপে যত্ন ও দায়িত্বশীলতাকে গুরুত্ব দিতে চাই।",
-  },
-  {
-    icon: ShieldCheck,
-    title: "অতিরঞ্জিত দাবি নয়",
-    description: "যাচাই করা তথ্য দিয়েই আপনার বিশ্বাস অর্জন করতে চাই।",
-  },
+  { image: "ingredients", title: "উপকরণে সততা", description: "পরিচিত উপকরণ, প্রতিটির পরিচয় আপনার জানা।" },
+  { image: "care", title: "প্রস্তুতিতে যত্ন", description: "প্রতিটি ধাপে যত্ন ও দায়িত্বশীলতাকে গুরুত্ব দিতে চাই।" },
+  { image: "trust", title: "সম্পর্কে বিশ্বাস", description: "যাচাই করা তথ্য দিয়েই আপনার বিশ্বাস অর্জন করতে চাই।" },
 ];
 
 export default function Promise() {
   const reduced = useReducedMotion();
-
   return (
-    <section id="promise" className="bg-[#F7F8F4] px-5 py-16 md:py-20">
-      <div className="mx-auto max-w-7xl">
-        <div className="mb-10 text-center">
-          <p className="mb-3 text-xs font-bold tracking-[0.25em] text-neutral-600">
-            WHAT WE BELIEVE IN
-          </p>
-          <h2 className="text-3xl font-bold text-black md:text-5xl">
-            শুধু খাবার নয়।
-            <span className="mt-2 block">একটি বিশ্বাসের সম্পর্ক।</span>
-          </h2>
-          <p className="mt-4 text-neutral-600">
-            আপনার বিশ্বাসই আমাদের সবচেয়ে বড় অর্জন।
-          </p>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section id="promise" className={styles.section}>
+      <div className="ss-container">
+        <header className={styles.intro}>
+          <p className={styles.eyebrow}>WHAT WE BELIEVE IN</p>
+          <h2>শুধু খাবার নয়।<span>একটি বিশ্বাসের সম্পর্ক।</span></h2>
+          <p>আপনার বিশ্বাসই আমাদের সবচেয়ে বড় অর্জন।</p>
+        </header>
+        <div className={styles.grid}>
           {promises.map((item, index) => (
-            <motion.article
-              key={item.title}
-              initial={reduced ? false : { opacity: 1, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: reduced ? 0 : index * 0.08 }}
-              className="rounded-2xl border border-neutral-200 bg-white p-6 transition-shadow hover:shadow-md"
-            >
-              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF9E5] text-black">
-                <item.icon size={24} />
+            <motion.article key={item.image} className={styles.card}
+              initial={reduced ? false : { y: 14 }}
+              whileInView={{ y: 0 }} viewport={{ once: true }}
+              transition={{ duration: reduced ? 0 : 0.45, delay: reduced ? 0 : index * 0.08 }}>
+              <div className={styles.photo}>
+                <Image src={`/images/promise/${item.image}.webp`} alt={item.title + " — ধারণামূলক ছবি"} fill sizes="(max-width: 640px) 100vw, 33vw" />
               </div>
-              <h3 className="mb-3 text-xl font-bold">{item.title}</h3>
-              <p className="text-sm leading-relaxed text-neutral-600">
-                {item.description}
-              </p>
+              <div className={styles.copy}><h3>{item.title}</h3><p>{item.description}</p></div>
             </motion.article>
           ))}
         </div>
+        <p className={styles.note}>ছবিগুলো AI-নির্মিত ধারণামূলক উপস্থাপনা।</p>
+        <p className={styles.motto}>স্বাদশুদ্ধি — স্বাদে শুদ্ধতা</p>
       </div>
     </section>
   );

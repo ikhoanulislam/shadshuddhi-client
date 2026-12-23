@@ -1,0 +1,18 @@
+ .section { background:#141414; color:#fff; padding:clamp(44px,6vw,80px) 0; }
+.intro { text-align:center; margin:0 auto 32px; max-width:720px; }
+.eyebrow { color:#B7F56B; font-size:12px; font-weight:800; letter-spacing:.2em; }
+.intro h2 { font-size:clamp(28px,4vw,48px); line-height:1.3; font-weight:700; margin:12px 0; }
+.intro h2 span { display:block; color:#B7F56B; }
+.intro > p:last-child,.copy p,.note { color:#d5d9d2; line-height:1.75; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,2vw,24px); max-width:1080px; margin:auto; }
+.card { min-width:0; background:#222522; border:1px solid #414641; border-radius:18px; overflow:hidden; }
+.photo { position:relative; aspect-ratio:3/4; overflow:hidden; }
+.photo img { object-fit:cover; transition:transform .6s ease; }
+.copy { padding:20px; }
+.copy h3 { font-size:clamp(20px,2vw,26px); font-weight:700; margin-bottom:8px; }
+.note,.motto { text-align:center; margin-top:24px; }
+.note { font-size:13px; }
+.motto { color:#B7F56B; font-weight:700; }
+@media(hover:hover) and (pointer:fine) { .card:hover .photo img { transform:scale(1.05); } }
+@media(max-width:640px) { .grid { grid-template-columns:1fr; } .photo { aspect-ratio:4/3; } }
+@media(prefers-reduced-motion:reduce) { .photo img { transition:none; } .card:hover .photo img { transform:none; } }
