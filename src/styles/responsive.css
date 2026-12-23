@@ -1,0 +1,123 @@
+/* SHADSHUDDHI 12.0 MOBILE OPTIMIZATION */
+
+.ss-container {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+}
+
+.ss-container > * {
+  min-width: 0;
+}
+
+main {
+  min-width: 0;
+}
+
+main section[id] {
+  scroll-margin-top: 90px;
+}
+
+main img {
+  max-width: 100%;
+}
+
+main input,
+main textarea,
+main select {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+main button,
+main a,
+footer a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+main button:focus-visible,
+main a:focus-visible {
+  outline: 2px solid #42632C;
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+
+  :root {
+    --ss-gutter: 16px;
+    --ss-section: 44px;
+    --ss-grid-gap: 12px;
+  }
+
+  .ss-display {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.25;
+  }
+
+  .ss-heading {
+    font-size: clamp(1.625rem, 6vw, 2.25rem);
+    line-height: 1.35;
+  }
+
+  .ss-body {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .ss-button {
+    min-height: 48px;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .ss-field,
+  main input:not([type="checkbox"]):not([type="radio"]),
+  main textarea,
+  main select {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  header[data-site-navbar] {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  #quick-shop button,
+  #food-science button,
+  #kitchen button {
+    touch-action: manipulation;
+  }
+
+  main section[id] {
+    scroll-margin-top: 100px;
+  }
+
+  dialog {
+    max-width: calc(100% - 24px);
+    max-height: 90dvh;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 360px) {
+
+  :root {
+    --ss-gutter: 12px;
+    --ss-section: 36px;
+  }
+
+  .ss-display {
+    font-size: 2rem;
+  }
+
+  .ss-heading {
+    font-size: 1.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+}

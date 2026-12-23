@@ -1,210 +1,108 @@
 .section {
-  background: #f7f8f4;
-  padding-inline: var(--ss-gutter, 24px);
+  background: var(--ss-natural, #F7F8F4);
+  color: var(--ss-black, #141414);
 }
 
-.container {
-  max-width: 1200px;
-  margin-inline: auto;
+.layout {
   display: grid;
-  grid-template-columns: .95fr 1.05fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: clamp(28px, 6vw, 80px);
+  gap: clamp(24px, 5vw, 64px);
 }
 
 .visual {
-  width: 100%;
-  min-width: 0;
   margin: 0;
+  min-width: 0;
 }
 
-.imageWrap {
+.imageFrame {
   position: relative;
   aspect-ratio: 4 / 5;
-  max-height: 540px;
-  background: #e5e9df;
-  border-radius: 24px 24px 0 0;
   overflow: hidden;
+  border-radius: 24px;
+  background: #EFF9E5;
 }
 
 .image {
   object-fit: contain;
-  object-position: center;
 }
 
 .visual figcaption {
-  background: #141414;
-  color: #ffffff;
-  padding: 20px 24px;
-  border-radius: 0 0 24px 24px;
-}
-
-.visual figcaption span {
-  display: block;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  color: #b7f56b;
-}
-
-.visual figcaption strong {
-  display: block;
-  font-size: 19px;
-  margin-top: 5px;
+  margin-top: 12px;
+  color: #666B63;
+  font-size: .875rem;
+  text-align: center;
 }
 
 .content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
   min-width: 0;
 }
 
 .eyebrow {
-  color: #42632c;
-  font-size: 12px;
+  color: #42632C;
+  font-size: .8rem;
   font-weight: 700;
-  letter-spacing: .13em;
+  letter-spacing: .08em;
 }
 
-.content h2 {
-  font-size: clamp(36px, 5vw, 60px);
-  font-weight: 700;
-  line-height: 1.18;
-  margin-block: 16px 22px;
-  color: #141414;
+.content h2,
+.content p {
+  margin: 0;
 }
 
 .content h2 span {
-  color: #42632c;
+  display: block;
+  color: #42632C;
 }
 
-.content > p {
-  color: #565e52;
-  font-size: 17px;
-  line-height: 1.8;
-  margin-bottom: 14px;
-}
-
-.content .intro {
-  color: #141414;
-  font-size: 20px;
-  font-weight: 500;
-}
-
-.statement {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  background: #eff9e5;
-  border-left: 3px solid #42632c;
-  border-radius: 0 12px 12px 0;
-  padding: 22px;
-  margin-block: 24px;
-}
-
-.statement svg {
-  color: #42632c;
-  flex-shrink: 0;
-}
-
-.statement h3 {
-  color: #141414;
-  font-size: 26px;
-  font-weight: 700;
-}
-
-.statement p {
-  color: #42632c;
-  font-size: 15px;
-  margin-top: 6px;
+.content p {
+  color: #666B63;
 }
 
 .values {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-block: 20px;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
 }
 
-.values span {
-  padding: 7px 14px;
-  border: 1px solid #d9e4d2;
-  border-radius: 999px;
-  font-size: 13px;
-  color: #42632c;
-  background: #ffffff;
-}
-
-.link {
-  display: inline-flex;
+.values li {
+  display: flex;
   align-items: center;
-  gap: 10px;
-  color: #141414;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid #DFE5DA;
+  border-radius: 12px;
+  background: #FFFFFF;
   font-weight: 600;
-  border-bottom: 1px solid #42632c;
-  padding-block: 8px;
 }
 
-.link:hover {
-  color: #42632c;
+.values svg {
+  color: #42632C;
 }
 
-.signature {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid #e5e9df;
+.motto {
+  padding: 12px 20px;
+  border-left: 4px solid #42632C;
+  border-radius: 0 8px 8px 0;
+  background: #EFF9E5;
+  color: #42632C;
+  font-size: 1.5rem;
+  font-weight: 700;
 }
 
-.signature strong {
-  display: block;
-  font-family: "Playfair Display", serif;
-  font-size: 23px;
-  font-style: italic;
-  color: #141414;
-}
-
-.signature span {
-  color: #42632c;
-  font-size: 14px;
-}
-
-@media (max-width: 800px) {
-  .container {
+@media (max-width: 768px) {
+  .layout {
     grid-template-columns: 1fr;
-    gap: 28px;
   }
 
-  .visual {
-    max-width: 480px;
-    margin-inline: auto;
-  }
-
-  .imageWrap {
-    max-height: 460px;
-  }
-
-  .content h2 {
-    font-size: 42px;
-  }
-}
-
-@media (max-width: 480px) {
-  .imageWrap {
-    border-radius: 16px 16px 0 0;
-  }
-
-  .visual figcaption {
-    border-radius: 0 0 16px 16px;
-    padding: 16px;
-  }
-
-  .content h2 {
-    font-size: 36px;
-  }
-
-  .content .intro {
-    font-size: 18px;
-  }
-
-  .statement {
-    padding: 16px;
+  .imageFrame {
+    max-height: 520px;
   }
 }

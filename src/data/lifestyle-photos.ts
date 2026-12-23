@@ -1,0 +1,1 @@
+export const approvedLifestylePhotos: readonly string[] = ["study","work","tea"];

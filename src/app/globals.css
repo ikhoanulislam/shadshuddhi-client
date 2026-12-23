@@ -513,7 +513,7 @@ footer[data-site-footer] a[aria-label] {
   min-height: 44px;
 }
 
-footer[data-site-footer] [aria-disabled="true"] {
+footer[data-site-footer] [data-social-inactive="true"] {
   opacity: .55;
   cursor: default;
 }

@@ -1,0 +1,1 @@
+export const approvedIngredientPhotos: readonly string[] = ["almonds","pistachios","cashews","walnuts","dates","raisins","poppy-seeds"];

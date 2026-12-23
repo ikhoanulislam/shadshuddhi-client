@@ -1,0 +1,153 @@
+/* SHADSHUDDHI 11.8 UNIFIED MOTION */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  main section[id] {
+    scroll-margin-top: 90px;
+  }
+
+  #hero h1 {
+    animation: ss-final-rise 850ms
+      cubic-bezier(.22,1,.36,1) both;
+  }
+
+  #hero p,
+  #hero a {
+    animation: ss-final-rise 750ms
+      120ms cubic-bezier(.22,1,.36,1) both;
+  }
+
+  #hero figure {
+    animation: ss-final-product 1100ms
+      cubic-bezier(.22,1,.36,1) both;
+  }
+
+  main button,
+  main a {
+    transition:
+      background-color 220ms ease,
+      border-color 220ms ease,
+      color 220ms ease,
+      translate 220ms ease,
+      scale 220ms ease;
+  }
+
+  main button:not(:disabled):active {
+    scale: .98;
+  }
+
+  main input,
+  main select,
+  main textarea {
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  main input:focus-visible,
+  main select:focus-visible,
+  main textarea:focus-visible {
+    box-shadow: 0 0 0 3px #42632c26;
+  }
+
+  #ingredients li,
+  #food-science article,
+  #shop article {
+    transition:
+      translate 300ms ease,
+      box-shadow 300ms ease;
+  }
+
+  #hero img,
+  #ingredients img,
+  #shop img,
+  #product-experience img {
+    transition: scale 600ms
+      cubic-bezier(.22,1,.36,1);
+  }
+
+  dialog[open] {
+    animation: ss-final-drawer 350ms
+      cubic-bezier(.22,1,.36,1);
+  }
+
+  dialog::backdrop {
+    animation: ss-final-backdrop 220ms ease;
+  }
+
+  #kitchen [role="progressbar"] > div {
+    transition: width 400ms ease;
+  }
+
+  details[open] > :not(summary) {
+    animation: ss-final-rise 250ms ease;
+  }
+}
+
+@media (hover: hover) and
+       (prefers-reduced-motion: no-preference) {
+
+  #ingredients li:hover,
+  #food-science article:hover,
+  #shop article:hover {
+    translate: 0 -4px;
+  }
+
+  #hero figure:hover img,
+  #ingredients li:hover img,
+  #shop article:hover img {
+    scale: 1.035;
+  }
+
+  main a:hover {
+    translate: 0 -1px;
+  }
+}
+
+@keyframes ss-final-rise {
+  from { translate: 0 16px; }
+  to { translate: 0 0; }
+}
+
+@keyframes ss-final-product {
+  from {
+    translate: 0 12px;
+    scale: .96;
+  }
+
+  to {
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes ss-final-drawer {
+  from { translate: 16px 0; }
+  to { translate: 0 0; }
+}
+
+@keyframes ss-final-backdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

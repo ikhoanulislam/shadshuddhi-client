@@ -1,8 +1,231 @@
 import Link from "next/link";
-import { Leaf, Mail, Phone, MapPin, ArrowUpRight } from "lucide-react";
-import { FaFacebookF, FaInstagram, FaYoutube, FaTiktok, FaWhatsapp } from "react-icons/fa";
+import {
+  MapPin,
+  Mail,
+  Phone,
+  ArrowUpRight
+} from "lucide-react";
+
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+  FaTiktok,
+  FaWhatsapp
+} from "react-icons/fa";
+
+import BrandLogo from "@/components/brand/BrandLogo";
 import { contact } from "@/data/contact";
 import styles from "./Footer.module.css";
-const groups=[{title:"স্বাদশুদ্ধি ঘুরে দেখুন",links:[{label:"Energy Snack",href:"/product"},{label:"আমাদের গল্প",href:"/#our-story"},{label:"উপকরণ",href:"/#ingredients"},{label:"রান্নাঘর",href:"/#kitchen"},{label:"অর্ডার ফর্ম",href:"/#order"}]},{title:"সহায়তা ও তথ্য",links:[{label:"সাধারণ প্রশ্ন",href:"/#faq"},{label:"যোগাযোগ",href:"/contact"},{label:"ডেলিভারি ও রিটার্ন",href:"/delivery-returns"},{label:"Shopping Bag",href:"/cart"}]}];
-const socials=[{name:"Facebook",icon:FaFacebookF,href:contact.facebook},{name:"Instagram",icon:FaInstagram,href:contact.instagram},{name:"YouTube",icon:FaYoutube,href:contact.youtube},{name:"TikTok",icon:FaTiktok,href:contact.tiktok},{name:"WhatsApp",icon:FaWhatsapp,href:contact.whatsapp?`https://wa.me/${contact.whatsapp.replace(/\D/g,"")}`:""}];
-export default function Footer(){return <footer data-site-footer className={styles.footer}><div className={styles.inner}><div className={styles.grid}><div><Link href="/" className={styles.brand}><Leaf size={28}/> ShadShuddhi</Link><p>স্বাদে শুদ্ধতা।</p><p>পরিচিত উপকরণ, নিজস্ব রেসিপি। আপনার দিনের ছোট্ট বিরতিতে স্বাদশুদ্ধি।</p><p className={styles.contact}><MapPin size={16}/> {contact.country}</p></div>{groups.map(group=><nav key={group.title} aria-label={group.title}><h3>{group.title}</h3>{group.links.map(link=><Link key={link.href} href={link.href}>{link.label}</Link>)}</nav>)}<div><h3>আমাদের সঙ্গে থাকুন</h3>{contact.email&&<a className={styles.contact} href={`mailto:${contact.email}`}><Mail size={16}/>{contact.email}</a>}{contact.phone&&<a className={styles.contact} href={`tel:${contact.phone}`}><Phone size={16}/>{contact.phone}</a>}{socials.length>0?<div className={styles.socials}>{socials.map(s=>(s.href ? <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name}><s.icon size={20}/></a> : <span key={s.name} aria-disabled="true" aria-label={s.name + " - Coming soon"} title={s.name + " - Coming soon"}><s.icon size={20}/></span>))}</div>:<p>সামাজিক যোগাযোগের লিংক প্রকাশের অপেক্ষায়।</p>}<Link href="/contact" className={styles.support}>যোগাযোগের তথ্য <ArrowUpRight size={15}/></Link></div></div><div className={styles.bottom}><p>© 2026 ShadShuddhi. All rights reserved.</p><div><Link href="/privacy">গোপনীয়তা</Link><Link href="/terms">শর্তাবলি</Link><Link href="/image-credits">ছবির স্বীকৃতি</Link></div><p>বাংলাদেশে গড়ে উঠছে।</p></div></div></footer>}
+
+const exploreLinks = [
+  { name: "Energy Snack", href: "/product" },
+  { name: "আমাদের গল্প", href: "/#our-story" },
+  { name: "উপকরণ", href: "/#ingredients" },
+  { name: "প্রস্তুতপ্রণালী", href: "/#kitchen" },
+  { name: "প্যাকেজিং বেছে নিন", href: "/#quick-shop" }
+];
+
+const supportLinks = [
+  { name: "সাধারণ প্রশ্ন", href: "/#faq" },
+  { name: "যোগাযোগ", href: "/contact" },
+  { name: "Shopping Bag", href: "/cart" },
+  { name: "Delivery & Returns", href: "/delivery-returns" }
+];
+
+const legalLinks = [
+  { name: "Privacy Policy", href: "/privacy" },
+  { name: "Terms & Conditions", href: "/terms" },
+  { name: "Image Credits", href: "/image-credits" }
+];
+
+function safeSocialUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+export default function Footer() {
+  const socials = [
+    {
+      name: "Facebook",
+      href: safeSocialUrl(contact.facebook),
+      icon: FaFacebookF
+    },
+    {
+      name: "Instagram",
+      href: safeSocialUrl(contact.instagram),
+      icon: FaInstagram
+    },
+    {
+      name: "YouTube",
+      href: safeSocialUrl(contact.youtube),
+      icon: FaYoutube
+    },
+    {
+      name: "TikTok",
+      href: safeSocialUrl(contact.tiktok),
+      icon: FaTiktok
+    },
+    {
+      name: "WhatsApp",
+      href: safeSocialUrl(contact.whatsapp),
+      icon: FaWhatsapp
+    }
+  ];
+
+  const hasSocials = socials.some(item => item.href);
+
+  return (
+    <footer
+      data-site-footer
+      className={styles.footer}
+    >
+      <div className="ss-container">
+
+        <div className={styles.main}>
+
+          <div className={styles.brand}>
+            <BrandLogo variant="dark" />
+
+            <p>
+              পরিচিত উপকরণ।
+              স্বাদের নতুন অভিজ্ঞতা।
+            </p>
+
+            <strong className={styles.motto}>
+              স্বাদে শুদ্ধতা
+            </strong>
+
+            <div className={styles.location}>
+              <MapPin size={18} aria-hidden="true" />
+              <span>{contact.country || "Bangladesh"}</span>
+            </div>
+          </div>
+
+          <nav aria-label="Footer product navigation">
+            <h2>Explore</h2>
+
+            <ul>
+              {exploreLinks.map(item => (
+                <li key={item.href}>
+                  <Link href={item.href}>
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label="Footer customer support">
+            <h2>Customer Support</h2>
+
+            <ul>
+              {supportLinks.map(item => (
+                <li key={item.href}>
+                  <Link href={item.href}>
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={styles.connect}>
+            <h2>Stay Connected</h2>
+
+            <div className={styles.socials}>
+              {socials.map(item => {
+                const Icon = item.icon;
+
+                return item.href ? (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={item.name}
+                    className={styles.social}
+                  >
+                    <Icon aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span
+                    key={item.name}
+                    className={`${styles.social} ${styles.inactive}`}
+                    aria-hidden="true"
+                  >
+                    <Icon />
+                  </span>
+                );
+              })}
+            </div>
+
+            {!hasSocials && (
+              <small>
+                Official social links প্রকাশের অপেক্ষায়।
+              </small>
+            )}
+
+            {contact.email && (
+              <a
+                className={styles.contact}
+                href={`mailto:${contact.email}`}
+              >
+                <Mail size={18} aria-hidden="true" />
+                {contact.email}
+              </a>
+            )}
+
+            {contact.phone && (
+              <a
+                className={styles.contact}
+                href={`tel:${contact.phone}`}
+              >
+                <Phone size={18} aria-hidden="true" />
+                {contact.phone}
+              </a>
+            )}
+
+            <Link
+              href="/contact"
+              className={styles.contactLink}
+            >
+              আমাদের সঙ্গে যোগাযোগ করুন
+              <ArrowUpRight
+                size={16}
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+
+        </div>
+
+        <div className={styles.bottom}>
+
+          <p>
+            © 2026 ShadShuddhi.
+            All rights reserved.
+          </p>
+
+          <nav aria-label="Legal information">
+            <ul>
+              {legalLinks.map(item => (
+                <li key={item.href}>
+                  <Link href={item.href}>
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+        </div>
+
+      </div>
+    </footer>
+  );
+}

@@ -1,93 +1,65 @@
-import Image from "next/image";
 import Link from "next/link";
-import {
-  Package,
-  CircleCheck,
-  ArrowUpRight,
-  Layers3
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import ProductGallery from "@/components/product/ProductGallery";
 import styles from "./ProductExperience.module.css";
+
+const details = [
+  "খেজুর, কিশমিশ ও বাদামের সমন্বয়",
+  "গোলাকার ও চ্যাপ্টা স্ন্যাকস",
+  "আলাদা সিলভার ফয়েল র‍্যাপিংয়ের পরিকল্পনা",
+  "Zipper Packet ও Premium Jar"
+];
 
 export default function ProductExperience() {
   return (
     <section
       id="product-experience"
-      className={styles.section}
-      aria-labelledby="experience-title"
+      className={`ss-section ${styles.section}`}
     >
-      <div className={styles.container}>
-        <figure className={styles.visual}>
-          <div className={styles.imageWrap}>
-            <Image
-              src="/images/products/hero.webp"
-              alt="Energy Snack packet and jar packaging concept"
-              fill
-              sizes="(max-width: 800px) 100vw, 50vw"
-              className={styles.image}
-            />
-          </div>
-          <figcaption>
-            প্যাকেট ও কৌটার ডেমো ডিজাইন
-          </figcaption>
-        </figure>
+      <div className={`ss-container ${styles.layout}`}>
+
+        <ProductGallery />
 
         <div className={styles.content}>
+
           <span className={styles.eyebrow}>
-            MEET OUR FIRST CREATION
+            MEET OUR PRODUCT
           </span>
 
-          <h2 id="experience-title">
-            একটি সৃষ্টি।
-            <br />
-            <span>দুইভাবে আপনার কাছে।</span>
+          <h2 className="ss-heading">
+            Energy Snack
           </h2>
 
-          <p className={styles.description}>
-            খেজুর, কিশমিশ ও বাদামের সমন্বয়ে তৈরি
-            গোলাকার Energy Snack। আপনার পছন্দ অনুযায়ী
-            প্যাকেট অথবা কৌটা বেছে নেওয়ার সুবিধা।
+          <p className="ss-body">
+            একটি পণ্য। দুটি প্যাকেজিং।
+            প্রতিদিনের ছোট্ট বিরতিতে স্বাদের আনন্দ।
           </p>
 
-          <div className={styles.features}>
-            <article>
-              <Package size={23} />
-              <div>
-                <h3>Packet Packaging</h3>
-                <p>সঙ্গে রাখার জন্য প্যাকেটের পরিকল্পনা।</p>
-              </div>
-            </article>
+          <ul>
+            {details.map(detail => (
+              <li key={detail}>
+                <CheckCircle2
+                  size={19}
+                  aria-hidden="true"
+                />
+                <span>{detail}</span>
+              </li>
+            ))}
+          </ul>
 
-            <article>
-              <Layers3 size={23} />
-              <div>
-                <h3>Jar Packaging</h3>
-                <p>কৌটায় একই Energy Snack।</p>
-              </div>
-            </article>
+          <Link
+            href="/#order"
+            className="ss-button ss-button-primary"
+          >
+            প্যাকেজিং বেছে নিন
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
 
-            <article>
-              <CircleCheck size={23} />
-              <div>
-                <h3>Individual Wrapping</h3>
-                <p>প্রতিটি পিস আলাদা ফয়েলে মোড়ানোর পরিকল্পনা।</p>
-              </div>
-            </article>
-          </div>
+          <small>
+            মূল্য, ওজন, প্যাকের পরিমাণ ও সংরক্ষণকাল
+            চূড়ান্তকরণের পর প্রকাশ করা হবে।
+          </small>
 
-          <div className={styles.actions}>
-            <a href="#order" className={styles.primary}>
-              প্যাকেজিং বেছে নিন
-              <ArrowUpRight size={18} />
-            </a>
-
-            <Link href="/product" className={styles.secondary}>
-              বিস্তারিত
-            </Link>
-          </div>
-
-          <p className={styles.note}>
-            চূড়ান্ত প্যাকেজিং ও মূল্য প্রকাশের অপেক্ষায়।
-          </p>
         </div>
       </div>
     </section>

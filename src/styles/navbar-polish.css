@@ -1,0 +1,42 @@
+/* SHADSHUDDHI 12.0 NAVIGATION POLISH */
+
+header[data-site-navbar] {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ss-white);
+  color: var(--ss-black);
+  border-bottom: 1px solid var(--ss-border);
+}
+
+header[data-site-navbar] nav a {
+  font-weight: 500;
+  text-decoration: none;
+}
+
+header[data-site-navbar] button {
+  min-width: var(--ss-touch-target);
+  min-height: var(--ss-touch-target);
+}
+
+header[data-site-navbar] a:focus-visible,
+header[data-site-navbar] button:focus-visible {
+  outline: 2px solid var(--ss-forest);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  header[data-site-navbar] nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  header[data-site-navbar] nav a,
+  header[data-site-navbar] button {
+    transition:
+      background-color 200ms ease,
+      color 200ms ease;
+  }
+}
