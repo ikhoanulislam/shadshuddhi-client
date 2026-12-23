@@ -1,0 +1,179 @@
+.footer {
+  background: #141414;
+  color: #ffffff;
+  border-top: 4px solid #b7f56b;
+  padding: 0 0 32px;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 1fr;
+  gap: 32px;
+  padding: 56px 0;
+}
+
+.grid > div,
+.grid > nav {
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b7f56b;
+  font-size: 26px;
+  font-weight: 800;
+  margin-bottom: 16px;
+  text-decoration: none;
+}
+
+.grid h3 {
+  color: #b7f56b;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.grid p {
+  color: #c3c8bf;
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.grid nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.grid nav a,
+.support,
+.bottom a {
+  color: #c3c8bf;
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.grid nav a:hover,
+.support:hover,
+.bottom a:hover {
+  color: #b7f56b;
+}
+
+.contact,
+.support {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.socials a,
+.socials span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #b7f56b;
+  border-radius: 50%;
+  color: #b7f56b;
+  transition: 0.25s ease;
+}
+
+.socials span {
+  opacity: 0.65;
+}
+
+.socials a:hover {
+  background: #b7f56b;
+  color: #141414;
+  transform: translateY(-3px);
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  border-top: 1px solid #ffffff26;
+  padding-top: 24px;
+  color: #c3c8bf;
+  font-size: 13px;
+}
+
+.bottom div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer :focus-visible {
+  outline: 2px solid #b7f56b;
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    gap: 28px 16px;
+    padding: 36px 0;
+  }
+
+  .grid > div:first-child,
+  .grid > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer {
+    padding-bottom: 100px;
+  }
+
+  .brand {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socials a {
+    transition: none;
+  }
+
+  .socials a:hover {
+    transform: none;
+  }
+}

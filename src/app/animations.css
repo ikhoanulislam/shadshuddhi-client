@@ -1,0 +1,11 @@
+/* Motion is progressive enhancement: no hidden initial content. */
+@media (prefers-reduced-motion: no-preference) {
+  .ss-heading-enter { animation: ss-heading-arrival 420ms cubic-bezier(.22,1,.36,1); }
+  @keyframes ss-heading-arrival { from { translate: 0 9px; } to { translate: 0 0; } }
+  @media (hover: hover) and (pointer: fine) {
+    main a, main button { transition-property: background-color, color, border-color, box-shadow; transition-duration: 180ms; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-heading-enter { animation: none !important; }
+}

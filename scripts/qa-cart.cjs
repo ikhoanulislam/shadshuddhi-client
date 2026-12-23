@@ -1,0 +1,21 @@
+/* eslint-disable @typescript-eslint/no-require-imports */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const ts = require('typescript');
+const vm = require('node:vm');
+const source = fs.readFileSync('src/lib/cart.ts','utf8');
+const js = ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText;
+let stored = null;
+const exportsObject = {};
+vm.runInNewContext(js,{exports:exportsObject,require:()=>({useSyncExternalStore:(_s,get)=>get()}),localStorage:{getItem:()=>stored,setItem:(_k,v)=>{stored=v;}}});
+const c=exportsObject;
+c.addItem({packaging:'packet',pack:'family',quantity:2});
+c.addItem({packaging:'jar',pack:'single',quantity:1});
+assert.equal(c.useCart().reduce((s,x)=>s+c.packageCount(x),0),7);
+c.addItem({packaging:'packet',pack:'family',quantity:1});
+assert.equal(c.useCart().length,2);assert.equal(c.useCart()[0].quantity,3);
+c.changeQuantity('packet:family',99);assert.equal(c.useCart()[0].quantity,20);
+c.removeItem('packet:family');assert.equal(c.useCart().length,1);
+stored='broken';assert.equal(c.useCart().length,0);
+assert.equal(c.normalize([{packaging:'bad',pack:'single',quantity:1}]).length,0);
+console.log('PASS: cart totals, merging, quantity cap, removal, corrupt storage, invalid item');

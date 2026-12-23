@@ -1,0 +1,60 @@
+[
+  {
+    "image": "cashews",
+    "source": "https://commons.wikimedia.org/wiki/File:Cashew_nuts_with_skin.jpg",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Fumikas_Sagisavas\" title=\"User:Fumikas Sagisavas\">Fumikas Sagisavas</a>",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+  },
+  {
+    "image": "dates",
+    "source": "https://commons.wikimedia.org/wiki/File:Dates_10-8-09-101309_copy.jpg",
+    "author": "Loorie Cooper",
+    "license": "Public domain"
+  },
+  {
+    "image": "pistachios",
+    "title": "File:Pistachio nuts from Iran.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pistachio_nuts_from_Iran.jpg",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Amin\" title=\"User:Amin\">Amin</a>",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized, cropped and converted to WebP"
+  },
+  {
+    "image": "walnuts",
+    "title": "File:White walnut kernels.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:White_walnut_kernels.jpg",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Fumikas_Sagisavas\" title=\"User:Fumikas Sagisavas\">Fumikas Sagisavas</a>",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "modifications": "Resized, cropped and converted to WebP"
+  },
+  {
+    "image": "raisins",
+    "title": "File:Raisins 01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Raisins_01.jpg",
+    "author": "Paweł Kuźniar (<a href=\"https://en.wikipedia.org/wiki/User:Jojo_1\" class=\"extiw\" title=\"en:User:Jojo 1\">Jojo_1</a>, <a href=\"https://pl.wikipedia.org/wiki/Wikipedysta:Jojo\" class=\"extiw\" title=\"pl:Wikipedysta:Jojo\">Jojo</a>)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Resized, cropped and converted to WebP"
+  },
+  {
+    "image": "almonds",
+    "title": "File:Almonds - in shell, shell cracked open, shelled, blanched.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Almonds_-_in_shell,_shell_cracked_open,_shelled,_blanched.jpg",
+    "author": "<a href=\"//commons.wikimedia.org/wiki/User:Iifar\" title=\"User:Iifar\">Ivar Leidus</a>",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "modifications": "Resized, cropped and converted to WebP"
+  },
+  {
+    "image": "poppy-seeds",
+    "title": "File:Ingredients- Laterculi (Poppy-seed Cakes) (16361493541).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ingredients-_Laterculi_(Poppy-seed_Cakes)_(16361493541).jpg",
+    "author": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/41523983@N08\">Carole Raddato</a> from FRANKFURT, Germany",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "modifications": "Resized, cropped and converted to WebP"
+  }
+]

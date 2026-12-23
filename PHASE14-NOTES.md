@@ -1,0 +1,1 @@
+Phase 14: route metadata, Bengali locale, explicit crawler restrictions, Next 16 hero preload, keyboard focus and FAQ decorative icon accessibility. Existing robots.ts blocks crawling; no sitemap or canonical URL until approved production domain. No measured performance or WCAG compliance claim. Run lint, tsc and build locally.

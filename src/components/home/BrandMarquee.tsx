@@ -1,0 +1,1 @@
+export default function BrandMarquee() { return <div className="ss-brand-strip"><span>পরিচিত উপকরণ</span><span>✳</span><span>উপকরণে স্বচ্ছতা</span><span>✳</span><span>যত্নের প্রতিশ্রুতি</span></div>; }
