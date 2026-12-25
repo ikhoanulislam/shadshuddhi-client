@@ -1,3 +1,4 @@
+import MobileNavigation from "@/components/layout/MobileNavigation";
 import { createBrandMetadata } from "@/lib/brand-metadata";
 import "../styles/commerce.css";
 import "../styles/navbar-polish.css";
@@ -19,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="bn-BD">
-      <body><a href="#main-content" className="ss-skip">মূল অংশে যান</a><UnifiedMotion />{children}</body>
+      <body><a href="#main-content" className="ss-skip">মূল অংশে যান</a><UnifiedMotion />{children}<MobileNavigation /></body>
     </html>
   );
 }

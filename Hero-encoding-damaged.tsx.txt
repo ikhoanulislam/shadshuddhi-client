@@ -1,0 +1,93 @@
+﻿import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
+import styles from "./Hero.module.css";
+
+const features = [
+  "à¦¸à¦¾à¦¤à¦Ÿà¦¿ à¦®à§‚à¦² à¦‰à¦ªà¦•à¦°à¦£",
+  "à¦—à§‹à¦²à¦¾à¦•à¦¾à¦° à¦¸à§à¦¨à§à¦¯à¦¾à¦•à¦¸",
+  "Packet à¦“ Jar"
+];
+
+export default function Hero() {
+  return (
+    <section id="hero" className={styles.hero + " " + styles.mobileHero}>
+      <div className={`ss-container ${styles.layout}`}>
+
+        <div className={styles.content}>
+
+          <span className={styles.eyebrow}>
+            SHADSHUDDHI Â· à¦¸à§à¦¬à¦¾à¦¦à§‡ à¦¶à§à¦¦à§à¦§à¦¤à¦¾
+          </span>
+
+          <h1 className="ss-display">
+            à¦›à§‹à¦Ÿà§à¦Ÿ à¦•à¦¾à¦®à§œà§‡,
+            <span>à¦¸à§à¦¬à¦¾à¦¦à§‡à¦° à¦†à¦¨à¦¨à§à¦¦à¥¤</span>
+          </h1>
+
+          <h2 className={styles.productName}>
+            Energy Snack
+          </h2>
+
+          <p className="ss-body">
+            à¦–à§‡à¦œà§à¦°, à¦•à¦¿à¦¶à¦®à¦¿à¦¶ à¦“ à¦¬à¦¾à¦¦à¦¾à¦®à§‡à¦° à¦¸à¦®à¦¨à§à¦¬à§Ÿà§‡
+            à¦¤à§ˆà¦°à¦¿ à¦—à§‹à¦²à¦¾à¦•à¦¾à¦° à¦¸à§à¦¨à§à¦¯à¦¾à¦•à¦¸à¥¤
+            à¦†à¦ªà¦¨à¦¾à¦° à¦ªà§à¦°à¦¤à¦¿à¦¦à¦¿à¦¨à§‡à¦° à¦›à§‹à¦Ÿà§à¦Ÿ à¦¬à¦¿à¦°à¦¤à¦¿à¦° à¦œà¦¨à§à¦¯à¥¤
+          </p>
+
+          <div className={styles.actions}>
+
+            <Link
+              href="/#order"
+              className="ss-button ss-button-primary"
+            >
+              à¦…à¦°à§à¦¡à¦¾à¦° à¦•à¦°à§à¦¨
+              <ArrowRight size={19} aria-hidden="true" />
+            </Link>
+
+            <Link
+              href="/product"
+              className="ss-button ss-button-outline"
+            >
+              à¦ªà¦£à§à¦¯ à¦¸à¦®à§à¦ªà¦°à§à¦•à§‡ à¦œà¦¾à¦¨à§à¦¨
+            </Link>
+
+          </div>
+
+          <ul className={styles.features}>
+            {features.map(feature => (
+              <li key={feature}>
+                <CheckCircle2
+                  size={17}
+                  aria-hidden="true"
+                />
+                {feature}
+              </li>
+            ))}
+          </ul>
+
+        </div>
+
+        <figure className={styles.visual}>
+
+          <div className={styles.imageFrame}>
+            <Image
+              src="/images/products/hero.webp"
+              alt="ShadShuddhi Energy Snack packet and jar packaging concept"
+              fill
+              preload
+              sizes="(max-width: 768px) 100vw, 50vw"
+              className={styles.image}
+            />
+          </div>
+
+          <figcaption>
+            Packet à¦“ Jar â€” à¦ªà§à¦¯à¦¾à¦•à§‡à¦œà¦¿à¦‚à§Ÿà§‡à¦° à¦¡à§‡à¦®à§‹ à¦¡à¦¿à¦œà¦¾à¦‡à¦¨
+          </figcaption>
+
+        </figure>
+
+      </div>
+    </section>
+  );
+}

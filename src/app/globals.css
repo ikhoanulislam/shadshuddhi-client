@@ -1,6 +1,10 @@
 @import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap");
 
+@import "../styles/shop-mobile.css";
+
+
 @import "tailwindcss";
+@import "../styles/mobile-ux.css";
 
 :root {
   --background: #FFFFFF;
@@ -83,7 +87,7 @@ button, a {
 }
 
 
-/* ShadShuddhi 6.0 — unified foundation */
+/* ShadShuddhi 6.0 â€” unified foundation */
 header[data-site-navbar] { background: white; border-bottom: 1px solid var(--brand-border); }
 header[data-site-navbar] nav a { font-size: 16px; font-weight: 600; }
 header[data-site-navbar] nav a:hover { color: var(--brand-accent); }
@@ -197,7 +201,7 @@ main p, main h1, main h2, main h3, footer a { overflow-wrap: anywhere; }
   #shop > div > .grid > div:first-child { position: static; }
 }
 
-/* 6.1 Phase 07 — Bengali-first typography */
+/* 6.1 Phase 07 â€” Bengali-first typography */
 :root { --ss-font-body: "Hind Siliguri", sans-serif; --ss-font-editorial: "Playfair Display", "Hind Siliguri", serif; }
 body { font-family: var(--ss-font-body); line-height: 1.65; }
 html:lang(bn) main :is(h1,h2,h3) { letter-spacing: normal; text-wrap: balance; }
@@ -805,3 +809,4 @@ main a:not([class]) {
 }
 
 /* SS10 PHASE 15 END */
+

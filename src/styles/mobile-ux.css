@@ -1,0 +1,65 @@
+/* SHADSHUDDHI MOBILE VISUAL SYSTEM V3 */
+
+@media (max-width: 767px) {
+
+  :root {
+    --ss-gutter: 16px;
+    --ss-section: 40px;
+  }
+
+  body {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  main,
+  main section {
+    min-width: 0;
+  }
+
+  main h1 {
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  main h2 {
+    font-size: clamp(23px, 6vw, 28px);
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+
+  main p {
+    line-height: 1.7;
+    overflow-wrap: break-word;
+  }
+
+  main img {
+    max-width: 100%;
+  }
+
+  main form input,
+  main form select,
+  main form textarea {
+    font-size: 16px;
+    min-height: 48px;
+    max-width: 100%;
+  }
+
+  main form button {
+    min-height: 48px;
+  }
+
+  main section[id] {
+    scroll-margin-top: 80px;
+  }
+
+}
+
+@media (max-width: 360px) {
+
+  :root {
+    --ss-gutter: 12px;
+    --ss-section: 32px;
+  }
+
+}
